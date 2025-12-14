@@ -1,0 +1,134 @@
+﻿<Window x:Class="MinecraftLANHelper.Terminal.TerminalWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Server Terminal" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#0c0c0c">
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#2d2d30"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#3e3e42"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="1" 
+                                CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#3e3e42"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#cccccc"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#1e1e1e" BorderBrush="#3e3e42" BorderThickness="0,0,0,1" Padding="15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock x:Name="txtServerTitle" Text="🖥️ Server Terminal" 
+                               FontSize="18" FontWeight="Bold" Foreground="#5cb85c" FontFamily="Segoe UI"/>
+                    <TextBlock x:Name="txtServerInfo" Text="Monitoring all server activities..." 
+                               FontSize="12" Foreground="#999" Margin="0,5,0,0" FontFamily="Segoe UI"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button x:Name="btnAutoScroll" Content="📜 Auto-scroll" Click="BtnAutoScroll_Click" Width="120"/>
+                    <Button x:Name="btnClear" Content="🗑️ Clear" Click="BtnClear_Click" Width="100"/>
+                    <Button x:Name="btnExport" Content="💾 Export" Click="BtnExport_Click" Width="100"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Terminal/Log Area -->
+        <Border Grid.Row="1" Background="#0c0c0c" BorderBrush="#3e3e42" BorderThickness="1" Margin="5">
+            <ScrollViewer x:Name="logScroller" VerticalScrollBarVisibility="Auto" 
+                          Background="#0c0c0c" Padding="10">
+                <ItemsControl x:Name="logItems">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="5,3" Margin="0,1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="30"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0" Text="{Binding FormattedTime}" 
+                                               Foreground="#666666" FontFamily="Consolas" FontSize="12"/>
+
+                                    <TextBlock Grid.Column="1" Text="{Binding LevelIcon}" 
+                                               FontSize="14" HorizontalAlignment="Center" FontFamily="Segoe UI Emoji"/>
+
+                                    <TextBlock Grid.Column="2" Text="{Binding Message}" 
+                                               TextWrapping="Wrap" FontFamily="Consolas" FontSize="13">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{Binding LevelColor}"/>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Stats Bar -->
+        <Border Grid.Row="2" Background="#1e1e1e" BorderBrush="#3e3e42" BorderThickness="0,1,0,0" Padding="15,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" x:Name="txtUptime" Text="⏱️ Uptime: 00:00:00" 
+                           FontFamily="Segoe UI" Foreground="#999"/>
+
+                <TextBlock Grid.Column="1" x:Name="txtTotalLogs" Text="📊 Total Logs: 0" 
+                           FontFamily="Segoe UI" Foreground="#999" Margin="0,0,20,0"/>
+
+                <TextBlock Grid.Column="2" x:Name="txtPlayers" Text="👥 Players: 0/20" 
+                           FontFamily="Segoe UI" Foreground="#5cb85c" Margin="0,0,20,0"/>
+
+                <TextBlock Grid.Column="3" x:Name="txtStatus" Text="🟢 Online" 
+                           FontFamily="Segoe UI" Foreground="#5cb85c"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
